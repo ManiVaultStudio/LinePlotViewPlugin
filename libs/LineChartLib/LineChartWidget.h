@@ -1,33 +1,35 @@
 #pragma once
 
-#include <QWidget>
-#include <QVector>
-#include <QPair>
 #include <QColor>
-#include <QVariantMap>
-#include <QString>
+#include <QPair>
 #include <QRectF>
+#include <QString>
+#include <QVariantMap>
+#include <QVector>
+#include <QWidget>
 
-class LineChartWidget : public QWidget
-{
+class LineChartWidget : public QWidget {
     Q_OBJECT
 public:
-    explicit LineChartWidget(QWidget* parent = nullptr);
+    explicit LineChartWidget(QWidget *parent = nullptr);
 
-    void setData(const QVector<QPair<float, float>>& points,
-        const QVector<QPair<QString, QColor>>& categories = {},
-        const QVariantMap& statLine = QVariantMap(),
-        const QString& title = QString(),
-        const QColor& lineColor = QColor("#1f77b4"));
-    void setData(const QVariantMap& root);
+    /** Set a line directly when no additional chart metadata is needed. */
+    void setData(const QVector<QPair<float, float>> &points,
+                 const QVector<QPair<QString, QColor>> &categories = {},
+                 const QVariantMap &statLine = QVariantMap(), const QString &title = QString(),
+                 const QColor &lineColor = QColor("#1f77b4"));
+
+    /** Set the complete chart payload produced by LinePlotUtils. */
+    void setData(const QVariantMap &root);
     void setShowEnvelope(bool show);
     void setShowStatLine(bool show);
-    void setNoDataMessage(const QString& msg);
+    void setNoDataMessage(const QString &msg);
+
 protected:
-    void paintEvent(QPaintEvent* event) override;
-    void resizeEvent(QResizeEvent* event) override;
-    void mouseMoveEvent(QMouseEvent* event) override;
-    void leaveEvent(QEvent* event) override;
+    void paintEvent(QPaintEvent *event) override;
+    void resizeEvent(QResizeEvent *event) override;
+    void mouseMoveEvent(QMouseEvent *event) override;
+    void leaveEvent(QEvent *event) override;
 
 private:
     QVector<QPair<float, float>> m_points;
@@ -47,10 +49,8 @@ private:
     QString m_noDataMessage = "No data available or insufficient data for chart.";
     void updatePlotArea();
     QPointF dataToScreen(float x, float y) const;
-    float screenToDataX(int px) const;
-    float screenToDataY(int py) const;
-    int findNearestLineSegment(const QPoint& pos, double& minDist) const;
-    int findCategoryBarAt(const QPoint& pos) const;
-    void showTooltip(const QPoint& pos, const QString& text);
+    int findNearestLineSegment(const QPoint &pos, double &minDist) const;
+    int findCategoryBarAt(const QPoint &pos) const;
+    void showTooltip(const QPoint &pos, const QString &text);
     void hideTooltip();
 };

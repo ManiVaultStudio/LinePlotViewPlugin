@@ -24,8 +24,9 @@ endif()
 # -----------------------------------------------------------------------------
 # Dependencies
 # -----------------------------------------------------------------------------
-find_package(Qt6 COMPONENTS Widgets WebEngineWidgets Concurrent OpenGLWidgets REQUIRED)
+find_package(Qt6 COMPONENTS Widgets WebEngineWidgets REQUIRED)
 
+# ManiVault's public headers expose Qt WebEngine type.
 find_package(ManiVault COMPONENTS Core PointData ClusterData CONFIG QUIET)
 
 # -----------------------------------------------------------------------------
@@ -35,14 +36,13 @@ find_package(ManiVault COMPONENTS Core PointData ClusterData CONFIG QUIET)
 set(PLUGIN_SOURCES
     src/LinePlotViewPlugin.h
     src/LinePlotViewPlugin.cpp
-    src/ChartWidget.h
-    src/ChartWidget.cpp
+    src/LinePlotTypes.h
     src/SettingsAction.h
     src/SettingsAction.cpp
     src/LinePlotUtils.h
     src/LinePlotUtils.cpp
-	src/ColorUtils.cpp
-	src/ColorUtils.h
+    src/ColorUtils.cpp
+    src/ColorUtils.h
     PluginInfo.json
 )
 
@@ -51,31 +51,14 @@ set(LINECHART_LIB
     libs/LineChartLib/LineChartWidget.cpp
 )
 
-set(WEB
-    res/line_chart/line_chart.html
-    res/line_chart/line_chart.tools.js
-    res/js_libs/d3.v7.min.js
-    res/js_libs/qwebchannel.tools.js
-    res/js_libs/line-chart.min.js
-    res/js_libs/line-chart.min.css
-)
-
-set(AUX
-    res/line_chart.qrc
-)
-
-qt6_add_resources(RESOURCE_FILES res/line_chart.qrc)
-
 source_group(Plugin FILES ${PLUGIN_SOURCES})
-source_group(Web FILES ${WEB})
 source_group(LINE_LIB FILES ${LINECHART_LIB})
-source_group(Aux FILES ${AUX})
 
 # -----------------------------------------------------------------------------
 # CMake Target
 # -----------------------------------------------------------------------------
 # Create dynamic library for the plugin
-add_library(${PROJECT_NAME} SHARED ${PLUGIN_SOURCES} ${AUX} ${WEB} ${LINECHART_LIB} ${RESOURCE_FILES})
+add_library(${PROJECT_NAME} SHARED ${PLUGIN_SOURCES} ${LINECHART_LIB})
 
 # -----------------------------------------------------------------------------
 # Target include directories
@@ -100,8 +83,6 @@ endif()
 # Link to Qt libraries
 target_link_libraries(${PROJECT_NAME} PRIVATE Qt6::Widgets)
 target_link_libraries(${PROJECT_NAME} PRIVATE Qt6::WebEngineWidgets)
-target_link_libraries(${PROJECT_NAME} PRIVATE Qt6::Concurrent )
-target_link_libraries(${PROJECT_NAME} PRIVATE Qt6::OpenGLWidgets)
 
 # Link to ManiVault and data plugins
 target_link_libraries(${PROJECT_NAME} PRIVATE ManiVault::Core)

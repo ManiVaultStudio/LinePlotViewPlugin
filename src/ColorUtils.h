@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QColor>
+#include <QString>
 
 /**
  * @brief Enum representing available colormap types.
@@ -39,4 +40,4 @@ enum class ColormapTypeValue {
  * @return QColor Corresponding color.
  */
 QColor getColorFromColormap(float t, ColormapTypeValue type, float minVal, float maxVal);
-ColormapTypeValue getColorMapFromString(const QString& colormapselectedVal);
+ColormapTypeValue getColorMapFromString(const QString &colormapselectedVal);

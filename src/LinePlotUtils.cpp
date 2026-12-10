@@ -436,12 +436,20 @@ void extractLinePlotData(const mv::Dataset<Points> &currentDataSet, int dimensio
     const auto numPoints = currentDataSet->getNumPoints();
     const auto numDimensions = currentDataSet->getNumDimensions();
 
+    if (dimensionXIndex >= numDimensions || dimensionYIndex >= numDimensions)
+        return;
+
+    std::vector<float> xValues;
+    std::vector<float> yValues;
+    currentDataSet->extractDataForDimension(xValues, dimensionXIndex);
+    currentDataSet->extractDataForDimension(yValues, dimensionYIndex);
+    if (xValues.size() != numPoints || yValues.size() != numPoints)
+        return;
+
     coordvalues.reserve(numPoints * 2);
-    for (unsigned int i = 0; i < numPoints; ++i) {
-        float xValue = currentDataSet->getValueAt(i * numDimensions + dimensionXIndex);
-        float yValue = currentDataSet->getValueAt(i * numDimensions + dimensionYIndex);
-        coordvalues.push_back(xValue);
-        coordvalues.push_back(yValue);
+    for (std::size_t i = 0; i < numPoints; ++i) {
+        coordvalues.push_back(xValues[i]);
+        coordvalues.push_back(yValues[i]);
     }
 
     categoryValues.reserve(numPoints);

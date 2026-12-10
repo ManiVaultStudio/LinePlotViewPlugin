@@ -1,4 +1,5 @@
 #include "SettingsAction.h"
+#include "QtTooltipKit.h"
 
 #include "LinePlotViewPlugin.h"
 #include <QStringList>
@@ -31,24 +32,41 @@ SettingsAction::SettingsAction(LinePlotViewPlugin &plugin)
     _chartOptionsHolder.getShowEnvelopeAction().setSerializationName("LayerSurfer:ShowEnvelope");
     _chartOptionsHolder.getShowStatLineAction().setSerializationName("LayerSurfer:ShowStatLine");
 
-    _datasetOptionsHolder.getPointDatasetAction().setToolTip("Point Dataset");
-    _datasetOptionsHolder.getColorDatasetAction().setToolTip("Cluster Dataset");
-    _initDisplayMessageAction.setToolTip("Initialize Display Message");
+    _datasetOptionsHolder.getPointDatasetAction().setIconByName("database");
+    qttooltipkit::set(_datasetOptionsHolder.getPointDatasetAction(), tr("Point dataset"),
+        tr("Select the points and numeric dimensions displayed in the line chart."));
+    _datasetOptionsHolder.getColorDatasetAction().setIconByName("layer-group");
+    qttooltipkit::set(_datasetOptionsHolder.getColorDatasetAction(), tr("Cluster dataset"),
+        tr("Choose cluster labels used to color or group the plotted lines."));
+    qttooltipkit::set(_initDisplayMessageAction, tr("Display status"),
+        tr("Shows whether the selected datasets and dimensions are ready to plot."));
 
-    _datasetOptionsHolder.getDataDimensionXSelectionAction().setToolTip("Data Dimension X Selection");
-    _datasetOptionsHolder.getDataDimensionYSelectionAction().setToolTip("Data Dimension Y Selection");
-    _datasetOptionsHolder.getColorPointDatasetDimensionAction().setToolTip("Color Point Dataset Dimension");
+    qttooltipkit::set(_datasetOptionsHolder.getDataDimensionXSelectionAction(), tr("X dimension"),
+        tr("Choose the dimension used for horizontal line positions."));
+    qttooltipkit::set(_datasetOptionsHolder.getDataDimensionYSelectionAction(), tr("Y dimension"),
+        tr("Choose the dimension whose values are plotted vertically."));
+    qttooltipkit::set(_datasetOptionsHolder.getColorPointDatasetDimensionAction(), tr("Color dimension"),
+        tr("Choose a numeric dimension used to color each line."));
     _chartOptionsHolder.getPointDatasetDimensionColorMapAction().setToolTip(
         "Point Dataset Dimension Color Map");
 
-    _chartOptionsHolder.getSmoothingTypeAction().setToolTip("Smoothing Type");
-    _chartOptionsHolder.getNormalizationTypeAction().setToolTip("Normalization Type");
-    _chartOptionsHolder.getSmoothingWindowAction().setToolTip("Smoothing Window");
-    _chartOptionsHolder.getChartTitleAction().setToolTip("Chart Title");
-    _chartOptionsHolder.getSwitchAxesAction().setToolTip("Switch Axes");
-    _chartOptionsHolder.getShowEnvelopeAction().setToolTip("Show Envelope");
-    _chartOptionsHolder.getSortByAxisAction().setToolTip("Sort By Axis");
-    _chartOptionsHolder.getShowStatLineAction().setToolTip("Show Stat Line");
+    qttooltipkit::set(_chartOptionsHolder.getSmoothingTypeAction(), tr("Smoothing method"),
+        tr("Choose the method used to smooth the plotted values."));
+    qttooltipkit::set(_chartOptionsHolder.getNormalizationTypeAction(), tr("Normalization"),
+        tr("Choose how each line is scaled before it is displayed."));
+    qttooltipkit::set(_chartOptionsHolder.getSmoothingWindowAction(), tr("Smoothing window"),
+        tr("Set the number or fraction of neighboring points used for smoothing."));
+    qttooltipkit::set(_chartOptionsHolder.getChartTitleAction(), tr("Chart title"),
+        tr("Set the title shown above the line chart."));
+    qttooltipkit::set(_chartOptionsHolder.getSwitchAxesAction(), tr("Switch axes"),
+        tr("Swap the horizontal and vertical chart dimensions."));
+    qttooltipkit::set(_chartOptionsHolder.getShowEnvelopeAction(), tr("Show envelope"),
+        tr("Display the spread of values around the central line."));
+    qttooltipkit::set(_chartOptionsHolder.getSortByAxisAction(), tr("Sort by X value"),
+        tr("Order plotted values by their horizontal coordinate."));
+    qttooltipkit::set(_chartOptionsHolder.getShowStatLineAction(), tr("Show statistic line"),
+        tr("Display the summary statistic line across the plotted data."));
+    _chartOptionsHolder.getPointDatasetDimensionColorMapAction().setIconByName("palette");
 
     _datasetOptionsHolder.getPointDatasetAction().setFilterFunction(
         [this](mv::Dataset<DatasetImpl> dataset) -> bool { return dataset->getDataType() == PointType; });

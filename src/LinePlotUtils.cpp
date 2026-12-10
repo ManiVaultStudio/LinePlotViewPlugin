@@ -1,4 +1,5 @@
 #include "LinePlotUtils.h"
+#include "StreamedPointData.h"
 #include "ClusterData/ClusterData.h"
 #include "ColorUtils.h"
 #include <QDebug>
@@ -441,8 +442,8 @@ void extractLinePlotData(const mv::Dataset<Points> &currentDataSet, int dimensio
 
     std::vector<float> xValues;
     std::vector<float> yValues;
-    currentDataSet->extractDataForDimension(xValues, dimensionXIndex);
-    currentDataSet->extractDataForDimension(yValues, dimensionYIndex);
+    plugin_point_streaming::copyColumn(currentDataSet, xValues, dimensionXIndex);
+    plugin_point_streaming::copyColumn(currentDataSet, yValues, dimensionYIndex);
     if (xValues.size() != numPoints || yValues.size() != numPoints)
         return;
 
@@ -486,7 +487,7 @@ void extractLinePlotData(const mv::Dataset<Points> &currentDataSet, int dimensio
                         ColormapTypeValue colormap = getColorMapFromString(colormapSelectedVal);
 
                         std::vector<float> pointsValues(numColorPoints);
-                        pointDataset->extractDataForDimension(pointsValues, colorPointDatasetDimensionIndex);
+                        plugin_point_streaming::copyColumn(pointDataset, pointsValues, colorPointDatasetDimensionIndex);
 
                         for (std::uint64_t i = 0; i < numColorPoints; ++i) {
                             float value = pointsValues[i];

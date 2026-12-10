@@ -43,6 +43,7 @@ set(PLUGIN_SOURCES
     src/SettingsAction.cpp
     src/LinePlotUtils.h
     src/LinePlotUtils.cpp
+	src/StreamedPointData.h
     src/ColorUtils.cpp
     src/ColorUtils.h
     PluginInfo.json

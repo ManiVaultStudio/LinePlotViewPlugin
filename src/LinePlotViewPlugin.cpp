@@ -1,4 +1,5 @@
 #include "LinePlotViewPlugin.h"
+#include "StreamedPointData.h"
 #include "../libs/LineChartLib/LineChartWidget.h"
 #include "LinePlotUtils.h"
 #include <util/Serialization.h>
@@ -224,7 +225,7 @@ void LinePlotViewPlugin::init() {
                                                       .getCurrentDimensionIndex();
             if (colorPointDataset.isValid() && colorPointDatasetDimensionIndex >= 0) {
                 std::vector<float> colorValues(colorPointDataset->getNumPoints());
-                colorPointDataset->extractDataForDimension(colorValues, colorPointDatasetDimensionIndex);
+                plugin_point_streaming::copyColumn(colorPointDataset, colorValues, colorPointDatasetDimensionIndex);
                 if (colorValues.empty()) {
                     _settingsAction.getChartOptionsHolder().getUpperColorLimitAction().setMinimum(0);
                     _settingsAction.getChartOptionsHolder().getUpperColorLimitAction().setMaximum(0);

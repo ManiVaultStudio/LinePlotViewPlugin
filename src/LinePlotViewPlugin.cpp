@@ -71,7 +71,6 @@ void LinePlotViewPlugin::init() {
             dataMessageChanged);
 
     // Keep dimension selectors, related color datasets, and smoothing limits in
-    // sync.
     const auto pointDatasetChanged = [this]() -> void {
         auto dataset = _settingsAction.getDatasetOptionsHolder().getPointDatasetAction().getCurrentDataset();
         if (dataset.isValid()) {

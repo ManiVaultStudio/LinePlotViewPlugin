@@ -349,7 +349,6 @@ QVariant prepareData(QVector<float> &coordvalues, QVector<QPair<QString, QColor>
     }
 
     // Convert the interleaved X/Y values into pairs for the transformation
-    // helpers.
     QVector<QPair<float, float>> rawData;
     rawData.reserve(coordvalues.size() / 2);
     for (int i = 0; i < coordvalues.size(); i += 2) {
@@ -357,7 +356,6 @@ QVariant prepareData(QVector<float> &coordvalues, QVector<QPair<QString, QColor>
     }
 
     // Keep categories aligned with their points while sorting along the selected
-    // axis.
     QVector<QPair<float, float>> sortedData;
     QVector<QPair<QString, QColor>> sortedCategories;
     sortDataAndCategories(rawData, categoryValues, sortedData, sortedCategories, sortAxisValue);
@@ -367,7 +365,6 @@ QVariant prepareData(QVector<float> &coordvalues, QVector<QPair<QString, QColor>
     QVector<QPair<float, float>> normalizedData = applyNormalization(sortedData, normalization);
 
     // Compute the optional first-half/last-half summary from the normalized
-    // series.
     QVariantMap statLine = calculateStatLine(normalizedData);
 
     // Smooth or downsample the normalized series for display.
@@ -403,7 +400,6 @@ QVariant prepareData(QVector<float> &coordvalues, QVector<QPair<QString, QColor>
         break;
     }
     // Keep both the displayed series and the unsmoothed series for the chart
-    // envelope.
     QVariantList payload = buildPayload(smoothedData, sortedCategories);
     QVariantList fullPayload = buildPayload(normalizedData, sortedCategories);
 
@@ -499,7 +495,6 @@ void extractLinePlotData(const mv::Dataset<Points> &currentDataSet, int dimensio
                         }
                     }
                     // A negative dimension index means no numeric color dimension is
-                    // selected.
                 } else {
                     qCritical() << "extractLinePlotData: No points in dataset:" << colorDatasetID;
                 }
